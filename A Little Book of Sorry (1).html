@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little Book of Sorry</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f4;--bg2:#ffe0e9;--paper:#fffafb;--cover:#f9b8cc;--ink:#7a3b52;--soft:#c9798f;--line:#f6cfdb;--accent:#ee7fa0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#3a2430;--bg2:#2e1b25;--paper:#4a2f3c;--cover:#b8607c;--ink:#ffe3ec;--soft:#f3a9be;--line:#6b4455;--accent:#ff8fb0;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 10%,var(--bg2),var(--bg) 60%);color:var(--ink);font-family:Quicksand,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 14px 28px;overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.hearts i{position:absolute;color:var(--accent);opacity:.25;font-style:normal;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-18px) rotate(8deg)}}
+.stage{position:relative;width:min(960px,100%);perspective:1800px}
+.cover{background:var(--cover);border-radius:22px;padding:48px 24px;text-align:center;box-shadow:0 18px 40px rgba(220,110,150,.35),inset 0 0 0 8px rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;gap:16px;min-height:420px;justify-content:center;transition:transform .7s,opacity .7s;transform-origin:left center}
+.cover.gone{transform:rotateY(-70deg);opacity:0;pointer-events:none;position:absolute;inset:0}
+.cover .emoji{font-size:56px}
+.cover h1{font-family:Caveat,cursive;font-size:clamp(40px,9vw,72px);margin:0;color:#fff;line-height:1}
+.cover p{margin:0;color:#fff;font-weight:500;max-width:30ch}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 24px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .15s}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(2px);box-shadow:none}
+button:focus-visible,[contenteditable]:focus-visible,.photo:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.book{display:none;grid-template-columns:1fr 1fr;background:var(--cover);padding:12px;border-radius:24px;box-shadow:0 20px 44px rgba(220,110,150,.35);position:relative}
+.book.open{display:grid;animation:openIn .8s ease}
+@keyframes openIn{from{transform:rotateY(60deg) scale(.9);opacity:0}}
+.book::after{content:"";position:absolute;left:50%;top:12px;bottom:12px;width:26px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(190,90,120,.22),transparent);pointer-events:none}
+.page{background:var(--paper);min-height:520px;padding:26px;display:flex;flex-direction:column;position:relative}
+.left{border-radius:14px 0 0 14px}.right{border-radius:0 14px 14px 0;background-image:repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px)}
+.turn .page{animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.photo{flex:1;border:3px dashed var(--accent);border-radius:16px;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft);overflow:hidden;position:relative;padding:0;font-weight:700}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:13px}
+.photo.has{border:8px solid #fff;box-shadow:0 6px 18px rgba(200,100,130,.3);transform:rotate(-1.5deg)}
+.photo span{font-size:15px;padding:12px}
+.photo span b{display:block;font-size:40px}
+.text{flex:1;font-family:Caveat,cursive;font-size:clamp(24px,3.2vw,32px);line-height:36px;white-space:pre-wrap;outline:none;overflow-wrap:anywhere;padding-top:2px}
+.num{position:absolute;bottom:10px;font-size:13px;color:var(--soft);font-weight:700}
+.left .num{left:26px}.right .num{right:26px}
+.bar{display:none;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:18px}
+.bar.show{display:flex}
+.bar button{padding:10px 18px;font-size:15px}
+.bar .sec{background:transparent;box-shadow:none;border:2px solid var(--accent);color:var(--ink)}
+.pill{font-weight:700;color:var(--soft);min-width:70px;text-align:center}
+.hint{margin:12px 0 0;font-size:13px;color:var(--soft);text-align:center}
+@media (max-width:700px){
+.book{grid-template-columns:1fr;padding:10px}.book::after{display:none}
+.page{min-height:0}.left{border-radius:14px 14px 0 0;min-height:340px}.right{border-radius:0 0 14px 14px;min-height:320px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hearts" aria-hidden="true">
+<i style="left:6%;top:12%;font-size:28px">♥</i><i style="left:90%;top:20%;font-size:22px;animation-delay:-3s">♥</i>
+<i style="left:12%;top:78%;font-size:20px;animation-delay:-5s">♥</i><i style="left:84%;top:82%;font-size:32px;animation-delay:-2s">♥</i>
+</div>
+
+<main class="stage">
+  <section class="cover" id="cover">
+    <div class="emoji">🧸💌</div>
+    <h1 id="title">I'm Sorry, My Love</h1>
+    <p>A little book I wrote just for you.</p>
+    <button id="openBtn">Open the book 💗</button>
+  </section>
+
+  <section class="book" id="book" aria-label="Apology book">
+    <div class="page left">
+      <div class="photo" id="photo"></div>
+      <span class="num" id="n1"></span>
+    </div>
+    <div class="page right">
+      <div class="text" id="text"></div>
+      <span class="num" id="n2"></span>
+    </div>
+  </section>
+
+  <div class="bar" id="bar">
+    <button id="prev" aria-label="Previous page">◀ Back</button>
+    <span class="pill" id="pill"></span>
+    <button id="next" aria-label="Next page">Next ▶</button>
+  </div>
+</main>
+
+<script>
+(function(){
+  var KEY="apology-book-v1";
+  var sample=[
+    "My dearest Manishika,\n\nI'm so sorry. I hurt you, and that is the last thing I ever want to do. You deserve so much better than how I acted.I know sorry se sb theek nhi hoga but this is my way of saying sorry to you. Bolne ko to bohot kuch hai manishika i'll try ki mein sb kuch bolu tumhe jo tum sunna deserve krti ho.",
+    "I've been thinking about it again and again, i mean mein raat bhar se soo nhi paaya hu just thinking about these things and how can i make things right between us. Ik mein tumhe over the time bohot hurt kiya hu and ye overnight nhi change ho skta hai but this is the sign i'll keep trying to make up to you. Because i need you more than anything in my life.",
+    "Here i'm sharing you the few moments in out life jo humne sath mein guzaare hai. Jisme hum dono shyd itne khush the jitna apni lifes mei kbhi bhi nhi ho skte hai. Ik life is hard and meri iss hard life mein tum mera escapse ho manishika from reality. Mein bss chahta hu tum humesha mere sath ese rho aur mujhe chordke kahi bhi na jaao, kyuki mein nhi reh skta hu tumhare bina life mein",
+    "Remember how we laughed, how we played together. Tum kese pyaar se gussa hojati thi jab mein tumhara maza leta tha game mein manishika. Har wo chote chote pal jo humne guzaare hai sath mein jisme hum roya hai jisme hum hasse hai mujhe har uss pal se pyaar hai manishika. Mein apni life mein aur kisi bhi cheez se itna khush nhi feel krta hu jitna tumhare sath krta hu and mein esa humesha feel krna chahta hu.",
+    "Here is what I promise you:\n\n♥ I will listen more, abse tum jo bologi wo mein krunga aur sunnunga. \n♥ I will not let you down on your expectations. \n♥ I will always make up for things.\n♥ I will love you louder every day. I'll try to make up to you everyday.",
+    "I'll try ki tumhe aaj ke baad esa kbhi feel na ho life mein. Even if i mess up things men pehle he uska sol ready rakhunga cheeze theek krunga humesha. Ik its very hard for you to forgive me humesha but manishika i love you and i genuienly do.",
+    "Thank you for doing eveything you did for me. I'll always be grateful in every way. tumne jitna aaj tk mere liye kiya hai utna mere liye kisine nhi kiya hai. Thanku so much manishika tum litreally blessing to mere life mein jo bhagwaan ji ne mujhe di hai aur mein ye blessing khona nhi chahta hu manishika.",
+    "If you give me one more chance, I will show you with my actions, not just my words, that you are my whole world Manishika. Mein sb kuch krunga jisse tumhe accha feel ho jisse tumhe worth feel ho aur jisse tum proudly bol sako ki ye mera boyfriend hai. Ik all these things are hard for you but please i want to make things right between us.",
+    "At last i just want to say you are my favourite person in the whole world Manishika. You litreally complete me and im nothing without you in my life. Jo bhi mein aaj life mein hu usme tumhara bohot bada hath hai manishika please Please forgive me.\n\nForever yours 💗"
+  ];
+  var pages=[
+    {
+        img:"photo1.jpeg",
+        text:sample[0]
+    },
+    {
+        img:"photo2.jpeg",
+        text:sample[1]
+    },
+    {
+        img:"photo3.jpeg",
+        text:sample[2]
+    },
+    {
+        img:"photo4.jpeg",
+        text:sample[3]
+    },
+    {
+        img:"photo5.jpeg",
+        text:sample[4]
+    },
+    {
+        img:"photo6.jpeg",
+        text:sample[5]
+    },
+    {
+        img:"photo7.jpeg",
+        text:sample[6]
+    },
+    {
+        img:"photo8.jpeg",
+        text:sample[7]
+    },
+    {
+        img:"photo9.jpeg",
+        text:sample[8]
+    }
+];
+  var idx=0,title=document.getElementById("title");
+
+  var $=function(i){return document.getElementById(i)};
+  var photo=$("photo"),text=$("text"),book=$("book");
+
+  function render(anim){
+    var p=pages[idx];
+    if(p.img){photo.className="photo has";photo.innerHTML='<img alt="Our picture" src="'+p.img+'">'}
+    else{photo.className="photo";photo.innerHTML='<span><b>💖</b>Our little memory</span>'}
+    text.textContent=p.text;
+    $("n1").textContent=idx*2+1;$("n2").textContent=idx*2+2;
+    $("pill").textContent=(idx+1)+" / "+pages.length;
+    $("prev").disabled=idx===0;$("next").disabled=idx===pages.length-1;
+    $("prev").style.opacity=idx===0?.5:1;$("next").style.opacity=idx===pages.length-1?.5:1;
+    if(anim){book.classList.remove("turn");void book.offsetWidth;book.classList.add("turn")}
+  }
+
+  $("openBtn").onclick=function(){
+    $("cover").classList.add("gone");
+    setTimeout(function(){$("cover").style.display="none";book.classList.add("open");$("bar").classList.add("show");render(false)},450);
+  };
+  $("prev").onclick=function(){if(idx>0){idx--;render(true)}};
+  $("next").onclick=function(){if(idx<pages.length-1){idx++;render(true)}};
+  document.addEventListener("keydown",function(e){
+    if(!book.classList.contains("open")||e.target.isContentEditable)return;
+    if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click();
+  });
+})();
+</script>
+</body>
+</html>
